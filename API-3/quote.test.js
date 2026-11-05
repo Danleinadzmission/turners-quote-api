@@ -2,6 +2,7 @@ const { calculateQuote } = require("./quote");
 const request = require("supertest");
 const app = require("./app");
 
+//error cases below are tested with ERROR constant
 test("malformed JSON returns the error shape", async () => {
   const res = await request(app)
     .post("/quote")
