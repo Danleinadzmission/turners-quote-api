@@ -1,4 +1,15 @@
 const { calculateQuote } = require("./quote");
+const request = require("supertest");
+const app = require("./app");
+
+test("malformed JSON returns the error shape", async () => {
+  const res = await request(app)
+    .post("/quote")
+    .set("Content-Type", "application/json")
+    .send('{ "car_value": 10000, "risk_rating": 3 } { "extra": 1 }');
+  expect(res.status).toBe(400);
+  expect(res.body).toEqual({ error: "there is an error" });
+});
 
 test("1. sunny day: 10000, 3", () => {
   expect(calculateQuote(10000, 3)).toEqual({
