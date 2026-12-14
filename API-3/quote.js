@@ -15,6 +15,7 @@ function calculateQuote(carValue, riskRating) {
     return { error: "there is an error" };
   }
 
+  //const is yearly premium
   const yearly = (carValue * riskRating) / 100;
   return { yearly_premium: yearly, monthly_premium: yearly / 12 };
 }
